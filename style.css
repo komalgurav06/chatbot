@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: #000;
+    font-family: 'Courier New', monospace; /* Coding font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Main Box - Neon Glow */
+.chat-container {
+    width: 95%;
+    max-width: 700px;
+    height: 90vh;
+    background: #111;
+    border: 2px solid #0ff; /* Cyan Border */
+    box-shadow: 0 0 15px #0ff; /* Glow Effect */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Header */
+.chat-header {
+    background: #0ff;
+    padding: 10px;
+    text-align: center;
+}
+.chat-header h1 {
+    margin: 0;
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* 4. Chat Area */
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 5. Messages (Smart Layout) */
+.message {
+    display: flex;
+    animation: pop 0.3s ease;
+}
+.bot-message { justify-content: flex-start; }
+.user-message { justify-content: flex-end; }
+
+/* 6. Bubble Style */
+.message-content {
+    max-width: 80%;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #333;
+}
+
+/* Bot: Dark Grey with Cyan Border */
+.bot-message .message-content {
+    background: #222;
+    color: #0ff;
+    border-left: 4px solid #0ff;
+}
+
+/* User: Solid Cyan */
+.user-message .message-content {
+    background: #0ff;
+    color: #000;
+    font-weight: bold;
+}
+
+/* 7. Quick Replies */
+.quick-replies {
+    padding: 10px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+.quick-reply-btn {
+    background: transparent;
+    border: 1px solid #0ff;
+    color: #0ff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.quick-reply-btn:hover { background: #0ff; color: #000; }
+
+/* 8. Input Area */
+.chat-input {
+    display: flex;
+    border-top: 1px solid #333;
+    padding: 10px;
+}
+#message-input {
+    flex: 1;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px;
+    outline: none;
+}
+#send-button {
+    background: #0ff;
+    border: none;
+    padding: 0 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Animation */
+@keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; } }

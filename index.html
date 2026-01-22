@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MEDI-HELP </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1> MEDI-HELP </h1>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                <div class="message-content">Hello, I'm MEDI-HELP. How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="quick-replies" id="quick-replies"></div>
+
+        <div class="chat-input">
+            <input type="text" id="message-input" placeholder="Type your message...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessage = document.getElementById('chat-messages');
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-button');
+        const quickRepliesDiv = document.getElementById('quick-replies');
+
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+            chatMessage.appendChild(messageDiv);
+            chatMessage.scrollTop = chatMessage.scrollHeight;
+        }
+
+        function addQuickReplies(replies) {
+            quickRepliesDiv.innerHTML = '';
+            replies.forEach(reply => {
+                const button = document.createElement('button');
+                button.className = 'quick-reply-btn';
+                button.textContent = reply;
+                button.onclick = () => {
+                    messageInput.value = reply;
+                    sendMessage();
+                };
+                quickRepliesDiv.appendChild(button);
+            });
+        }
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            addMessage(message, true);
+            messageInput.value = '';
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                const data = await response.json();
+                addMessage(data.text || 'Sorry, Something went Wrong!');
+                addQuickReplies(data.quick_replies || []);
+
+            } catch (error) {
+                console.error(error);
+                addMessage('Sorry, Something went wrong!');
+            }
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key == 'Enter') sendMessage();
+        });
+
+        addQuickReplies(["Doctor", "Emergency", "Appointment", "OPD Timing"]);
+
+
+    </script>
+</body>
+
+</html>
